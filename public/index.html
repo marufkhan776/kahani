@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adda - Group Study App</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="logo-container">
+                <h1 class="app-title">Adda</h1>
+                <p class="app-subtitle">Collaborative Group Study Platform</p>
+            </div>
+            
+            <div class="action-container">
+                <div class="create-room-section">
+                    <h2>Start Studying Together</h2>
+                    <div class="name-input-group">
+                        <input type="text" id="createUserName" placeholder="Enter your name" maxlength="30" required>
+                        <button id="createRoomBtn" class="primary-btn">Create New Room</button>
+                    </div>
+                    <p class="or-divider">or</p>
+                </div>
+                
+                <div class="join-room-section">
+                    <h3>Join Existing Room</h3>
+                    <div class="join-inputs">
+                        <input type="text" id="joinUserName" placeholder="Enter your name" maxlength="30" required>
+                        <div class="input-group">
+                            <input type="text" id="roomCodeInput" placeholder="Enter room code" maxlength="8">
+                            <button id="joinRoomBtn" class="secondary-btn">Join Room</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-preview">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h4>Collaborative Notes</h4>
+                    <p>Take and share notes in real-time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h4>Digital Whiteboard</h4>
+                    <p>Draw and brainstorm together</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📺</div>
+                    <h4>Watch Together</h4>
+                    <p>Synchronized video learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Created Modal -->
+    <div id="roomModal" class="modal">
+        <div class="modal-content">
+            <h3>Room Created Successfully!</h3>
+            <p>Your room code is:</p>
+            <div class="room-code-display">
+                <span id="roomCodeDisplay"></span>
+                <button id="copyRoomCode" class="copy-btn">Copy</button>
+            </div>
+            <p class="modal-subtitle">Share this code with your study partners</p>
+            <button id="enterRoomBtn" class="primary-btn">Enter Room</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <script src="js/home.js"></script>
+</body>
+</html>

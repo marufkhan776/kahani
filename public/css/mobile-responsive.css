@@ -1,0 +1,769 @@
+/* Comprehensive Mobile and Tablet Responsiveness */
+
+/* Tablet responsiveness (768px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
+    .main-container {
+        grid-template-columns: 200px 1fr 280px;
+    }
+    
+    .sidebar {
+        padding: 0.75rem;
+    }
+    
+    .tool-btn {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+    
+    .tool-btn i {
+        font-size: 1rem;
+    }
+    
+    .tool-header {
+        padding: 1rem;
+    }
+    
+    .tool-header h2 {
+        font-size: 1.1rem;
+    }
+    
+    .control-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .chat-panel {
+        width: 280px;
+    }
+}
+
+/* Mobile landscape (768px - 1024px landscape) */
+@media (max-width: 1024px) and (orientation: landscape) {
+    .main-container {
+        grid-template-columns: 60px 1fr 250px;
+    }
+    
+    .sidebar {
+        padding: 0.5rem;
+    }
+    
+    .tool-btn span {
+        display: none;
+    }
+    
+    .tool-btn {
+        padding: 0.75rem 0.5rem;
+        text-align: center;
+    }
+    
+    .tool-btn i {
+        font-size: 1.2rem;
+    }
+    
+    .navbar {
+        height: 50px;
+        padding: 0 1rem;
+    }
+    
+    .nav-left .room-title {
+        font-size: 1rem;
+    }
+    
+    .nav-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .nav-btn span {
+        display: none;
+    }
+}
+
+/* Mobile portrait (max-width: 767px) */
+@media (max-width: 767px) {
+    body {
+        overflow: hidden;
+    }
+    
+    .main-container {
+        height: calc(100vh - 50px);
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        position: relative;
+    }
+    
+    .navbar {
+        height: 50px;
+        padding: 0 1rem;
+    }
+    
+    .nav-left .room-title {
+        font-size: 0.9rem;
+    }
+    
+    .nav-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+        min-width: auto;
+    }
+    
+    .nav-btn span {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: block !important;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.2rem;
+        padding: 0.5rem;
+        cursor: pointer;
+    }
+    
+    /* Mobile Sidebar */
+    .sidebar {
+        position: fixed;
+        top: 50px;
+        left: -100%;
+        width: 280px;
+        height: calc(100vh - 50px);
+        z-index: 1001;
+        transition: left 0.3s ease;
+        background: var(--bg-primary);
+        border-right: 1px solid var(--border-color);
+        box-shadow: var(--shadow-hover);
+    }
+    
+    .sidebar.mobile-open {
+        left: 0;
+    }
+    
+    .tool-btn {
+        padding: 1rem;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    /* Mobile Main Panel */
+    .main-panel {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    
+    /* Mobile Chat Panel */
+    .chat-panel {
+        position: fixed;
+        bottom: -70%;
+        left: 0;
+        right: 0;
+        height: 70%;
+        z-index: 1002;
+        transition: bottom 0.3s ease;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .chat-panel:not(.mobile-hidden) {
+        bottom: 0;
+    }
+    
+    .chat-panel.tablet-open {
+        position: fixed;
+        right: 0;
+        top: 50px;
+        bottom: 0;
+        width: 350px;
+        height: calc(100vh - 50px);
+        border-radius: 0;
+        box-shadow: var(--shadow-hover);
+    }
+    
+    .chat-header {
+        padding: 1rem;
+        border-bottom: 2px solid var(--border-color);
+        background: var(--bg-secondary);
+    }
+    
+    .chat-toggle {
+        display: none;
+    }
+    
+    /* Mobile Tool Controls */
+    .tool-header {
+        padding: 0.75rem;
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: stretch;
+    }
+    
+    .tool-header h2 {
+        font-size: 1rem;
+        text-align: center;
+    }
+    
+    /* PDF Reader Mobile */
+    .pdf-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+    
+    .control-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0.5rem;
+        font-size: 0.8rem;
+        border-radius: 8px;
+    }
+    
+    .control-btn span {
+        display: none;
+    }
+    
+    .control-btn i {
+        font-size: 1rem;
+    }
+    
+    #pageInfo, #zoomLevel {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+        min-width: 80px;
+        border-radius: 6px;
+    }
+    
+    #highlightColor {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+    }
+    
+    .pdf-container {
+        padding: 0.5rem;
+    }
+    
+    /* Whiteboard Mobile */
+    .canvas-container {
+        padding: 0.5rem;
+        touch-action: none;
+    }
+    
+    #whiteboardCanvas {
+        touch-action: none;
+    }
+    
+    /* Video Player Mobile */
+    .video-container {
+        padding: 0.5rem;
+    }
+    
+    .watch-controls {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .watch-controls input {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Notes Mobile */
+    .notes-controls {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+    
+    .notes-controls select {
+        min-width: 100px;
+    }
+    
+    .notes-editor {
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+    
+    /* Mobile Overlay */
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    /* Chat Input Mobile */
+    .chat-input-container {
+        padding: 1rem;
+        background: var(--bg-secondary);
+    }
+    
+    .chat-input-container input {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+    
+    .send-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Small mobile devices (max-width: 480px) */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 0.75rem;
+    }
+    
+    .nav-left .room-title {
+        font-size: 0.8rem;
+    }
+    
+    .nav-btn {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.65rem;
+    }
+    
+    .sidebar {
+        width: 260px;
+    }
+    
+    .tool-header h2 {
+        font-size: 0.9rem;
+    }
+    
+    .pdf-controls {
+        gap: 0.25rem;
+        padding: 0.5rem;
+    }
+    
+    .control-btn {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0.4rem;
+    }
+    
+    #pageInfo, #zoomLevel {
+        font-size: 0.7rem;
+        padding: 0.4rem;
+        min-width: 70px;
+    }
+    
+    #highlightColor {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .chat-panel {
+        height: 80%;
+    }
+    
+    .notes-editor {
+        font-size: 0.85rem;
+        padding: 0.75rem;
+    }
+}
+
+/* Video player improvements for mobile */
+@media (max-width: 767px) {
+    /* Force responsive video container */
+    .video-container {
+        padding: 0.5rem;
+        height: auto;
+        min-height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* Ensure video player container is responsive */
+    #videoPlayer {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-width: 100%;
+        display: block;
+    }
+    
+    .video-wrapper,
+    .mobile-video-wrapper {
+        position: relative !important;
+        width: 100% !important;
+        height: 0 !important;
+        padding-bottom: 56.25% !important; /* 16:9 aspect ratio */
+        background: #000;
+        border-radius: 8px;
+        overflow: hidden;
+        /* Override any conflicting styles */
+        min-height: 0 !important;
+        aspect-ratio: unset !important;
+    }
+    
+    .video-wrapper iframe,
+    .video-wrapper video,
+    .mobile-video-wrapper iframe,
+    .mobile-video-wrapper video,
+    #videoPlayer iframe,
+    #videoPlayer video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 8px;
+        /* Ensure mobile interaction */
+        pointer-events: auto;
+        touch-action: manipulation;
+        border: none;
+    }
+    
+    .video-wrapper video,
+    .mobile-video-wrapper video {
+        object-fit: contain;
+        background: #000;
+    }
+    
+    /* Specific YouTube iframe handling */
+    iframe[src*="youtube.com"],
+    iframe[src*="youtu.be"] {
+        width: 100% !important;
+        height: 100% !important;
+        border: none;
+        border-radius: 8px;
+    }
+    
+    /* Override any conflicting min-height from main CSS */
+    #videoPlayer {
+        min-height: auto !important;
+        height: auto;
+    }
+    
+    /* Mobile video overlay controls */
+    .mobile-video-wrapper {
+        position: relative;
+        touch-action: manipulation;
+    }
+    
+    .video-overlay-controls {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 10;
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .mobile-fullscreen-btn,
+    .mobile-rotate-btn {
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+    }
+    
+    .mobile-fullscreen-btn:hover,
+    .mobile-rotate-btn:hover {
+        background: rgba(0, 0, 0, 0.9);
+        transform: scale(1.1);
+    }
+    
+    .mobile-fullscreen-btn i,
+    .mobile-rotate-btn i {
+        font-size: 16px;
+    }
+    
+    /* Mobile video controls bottom overlay */
+    .mobile-video-controls {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex !important;
+        gap: 1rem;
+        z-index: 30;
+        /* Ensure controls are always visible */
+        pointer-events: auto;
+        /* Add background for better visibility */
+        background: rgba(0, 0, 0, 0.5);
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        backdrop-filter: blur(5px);
+        /* Make sure it's visible on all video wrappers */
+        visibility: visible;
+        opacity: 1;
+    }
+    
+    .mobile-control-btn {
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        font-size: 1rem;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        /* Ensure proper touch interaction */
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        z-index: 20;
+    }
+    
+    .mobile-control-btn:hover {
+        background: rgba(0, 0, 0, 1);
+        transform: scale(1.05);
+    }
+}
+
+/* Landscape mode optimizations */
+@media (max-width: 767px) and (orientation: landscape) {
+    .video-landscape-mode {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 1fr !important;
+    }
+    
+    .video-landscape-mode .sidebar,
+    .video-landscape-mode .chat-panel {
+        display: none !important;
+    }
+    
+    .video-landscape-mode .navbar {
+        height: 40px;
+    }
+    
+    .video-landscape-mode .main-panel {
+        height: calc(100vh - 40px);
+    }
+    
+    .mobile-video-wrapper.landscape-mode {
+        width: 100vw;
+        height: 100vh;
+        padding-bottom: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 2000;
+        background: black;
+    }
+    
+    .mobile-video-wrapper.landscape-mode iframe {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0;
+    }
+    
+    /* Adjust controls for landscape */
+    .watch-controls {
+        flex-direction: row;
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .watch-controls input {
+        flex: 1;
+        margin-bottom: 0;
+    }
+}
+
+/* Fullscreen video improvements */
+.mobile-video-wrapper:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    padding-bottom: 0;
+    background: black;
+}
+
+.mobile-video-wrapper:fullscreen iframe {
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0;
+}
+
+/* iOS Safari specific fixes */
+@supports (-webkit-appearance: none) {
+    .mobile-video-wrapper {
+        /* Removed deprecated -webkit-overflow-scrolling: touch */
+        overscroll-behavior: contain;
+    }
+    
+    .mobile-video-wrapper iframe {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+    
+    .mobile-video-wrapper video {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+/* Additional mobile video fixes */
+@media (max-width: 767px) {
+    /* Ensure video controls are accessible */
+    video {
+        touch-action: manipulation !important;
+        pointer-events: auto !important;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+    
+    /* Fix for video wrapper interaction */
+    .video-wrapper {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+    
+    /* Improve iframe interaction */
+    .video-wrapper iframe {
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+    
+    /* Video container improvements */
+    .video-container {
+        /* Removed deprecated -webkit-overflow-scrolling: touch */
+        overflow: hidden;
+        /* Use modern scrolling behavior */
+        overscroll-behavior: contain;
+    }
+    
+    /* Android specific fixes */
+    @media screen and (-webkit-min-device-pixel-ratio: 0) {
+        video::-webkit-media-controls {
+            display: flex !important;
+        }
+        
+        video::-webkit-media-controls-panel {
+            display: flex !important;
+        }
+        
+        video::-webkit-media-controls-play-button {
+            display: block !important;
+        }
+    }
+}
+
+/* Prevent zoom on double tap but allow video controls */
+@media (max-width: 767px) {
+    .video-wrapper,
+    .mobile-video-wrapper {
+        touch-action: manipulation;
+    }
+    
+    .video-wrapper *,
+    .mobile-video-wrapper * {
+        touch-action: auto;
+    }
+}
+
+/* Touch improvements */
+@media (hover: none) and (pointer: coarse) {
+    .control-btn,
+    .tool-btn,
+    .nav-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .control-btn:hover,
+    .tool-btn:hover,
+    .nav-btn:hover {
+        transform: none; /* Disable hover transforms on touch devices */
+    }
+    
+    /* Improve touch targets */
+    .chat-tab {
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+    }
+    
+    .file-action-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* Home page mobile improvements */
+@media (max-width: 767px) {
+    .action-container {
+        padding: 1rem;
+    }
+    
+    .name-input-group,
+    .join-inputs {
+        gap: 0.75rem;
+    }
+    
+    .name-input-group input,
+    .join-inputs input {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+    }
+    
+    .input-group input {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 0.75rem 1.5rem;
+    }
+    
+    .features-preview {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .feature-card {
+        padding: 1.5rem;
+    }
+    
+    .app-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section {
+        padding: 2rem 1rem;
+    }
+}

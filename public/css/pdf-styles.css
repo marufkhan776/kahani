@@ -1,0 +1,154 @@
+/* PDF Reader Styles */
+.pdf-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pdf-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    overflow: auto;
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.pdf-canvas, .annotation-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-hover);
+    border-radius: 4px;
+}
+
+.pdf-canvas {
+    background: white;
+    z-index: 1;
+}
+
+.annotation-canvas {
+    pointer-events: auto;
+    z-index: 2;
+    background: transparent;
+}
+
+.pdf-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 2rem;
+}
+
+.pdf-container.drag-over {
+    background: rgba(102, 126, 234, 0.1);
+    border: 2px dashed var(--accent-primary);
+}
+
+.pdf-container:empty::before {
+    content: "Drop a PDF file here or click 'Load PDF' to get started";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+#pageInfo, #zoomLevel {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem;
+    background: var(--bg-tertiary);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    min-width: 80px;
+    text-align: center;
+}
+
+#highlightColor {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+}
+
+.control-btn.active {
+    background: var(--accent-primary) !important;
+    color: white !important;
+    box-shadow: var(--shadow);
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    z-index: 10001;
+    box-shadow: var(--shadow-hover);
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.notification.success {
+    background: var(--success-color);
+}
+
+.notification.error {
+    background: var(--danger-color);
+}
+
+.notification.info {
+    background: var(--accent-primary);
+}
+
+/* Mobile responsiveness for PDF reader */
+@media (max-width: 767px) {
+    .pdf-controls {
+        padding: 0.5rem;
+        gap: 0.25rem;
+    }
+    
+    .control-btn {
+        min-width: 40px;
+        padding: 0.5rem;
+    }
+    
+    .control-btn span {
+        display: none;
+    }
+    
+    #pageInfo, #zoomLevel {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+        min-width: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pdf-controls {
+        justify-content: center;
+    }
+    
+    .pdf-container {
+        padding: 0.5rem;
+    }
+}

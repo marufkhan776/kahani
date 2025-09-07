@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: adda-group-study
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: adda-storage
+      mountPath: /app/uploads
+      sizeGB: 1

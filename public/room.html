@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adda - Study Room</title>
+    <link rel="stylesheet" href="css/room.css">
+    <link rel="stylesheet" href="css/pdf-styles.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="theme-light">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button id="mobileSidebarToggle" class="mobile-menu-toggle" title="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="room-title">Study Room: <span id="roomCodeNav"></span></h1>
+        </div>
+        <div class="nav-right">
+            <button id="mobileChatToggle" class="mobile-menu-toggle" title="Toggle Chat">
+                <i class="fas fa-comments"></i>
+            </button>
+            <button id="copyLinkBtn" class="nav-btn" title="Copy Room Link">
+                <i class="fas fa-link"></i>
+                <span>Copy Link</span>
+            </button>
+            <button id="themeToggle" class="nav-btn" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button id="exitBtn" class="nav-btn exit-btn" title="Exit Room">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Exit</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="tool-list">
+                <button class="tool-btn active" data-tool="whiteboard" title="Whiteboard">
+                    <i class="fas fa-paint-brush"></i>
+                    <span>Whiteboard</span>
+                </button>
+                <button class="tool-btn" data-tool="watch" title="Watch Together">
+                    <i class="fas fa-video"></i>
+                    <span>Watch Together</span>
+                </button>
+                <button class="tool-btn" data-tool="notes" title="Notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Notes</span>
+                </button>
+                <button class="tool-btn" data-tool="pdf-reader" title="PDF Reader">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF Reader</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-panel">
+            <!-- Whiteboard Tool -->
+            <div id="whiteboard-panel" class="tool-panel active">
+                <div class="tool-header">
+                    <h2>Collaborative Whiteboard</h2>
+                    <div class="whiteboard-controls">
+                        <button class="control-btn" id="penTool" data-tool="pen" title="Pen">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button class="control-btn" id="eraserTool" data-tool="eraser" title="Eraser">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                        <input type="color" id="colorPicker" value="#000000" title="Color">
+                        <input type="range" id="brushSize" min="1" max="50" value="5" title="Brush Size">
+                        <button class="control-btn" id="undoBtn" title="Undo">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <button class="control-btn" id="redoBtn" title="Redo">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="control-btn" id="clearBtn" title="Clear All">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="control-btn" id="saveBtn" title="Save as Image">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="whiteboardCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Watch Together Tool -->
+            <div id="watch-panel" class="tool-panel">
+                <div class="tool-header">
+                    <h2>Watch Together</h2>
+                    <div class="watch-controls">
+                        <input type="url" id="videoUrl" placeholder="Enter YouTube or video URL">
+                        <button id="loadVideoBtn" class="control-btn">Load Video</button>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <div id="videoPlayer" class="video-placeholder">
+                        <i class="fas fa-video"></i>
+                        <p>Enter a video URL to start watching together</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Notes Tool -->
+            <div id="notes-panel" class="tool-panel">
+                <div class="tool-header">
+                    <h2>Collaborative Notes</h2>
+                    <div class="notes-controls">
+                        <button class="control-btn" id="boldBtn" title="Bold">
+                            <i class="fas fa-bold"></i>
+                        </button>
+                        <button class="control-btn" id="italicBtn" title="Italic">
+                            <i class="fas fa-italic"></i>
+                        </button>
+                        <button class="control-btn" id="underlineBtn" title="Underline">
+                            <i class="fas fa-underline"></i>
+                        </button>
+                        <select id="headingSelect" title="Heading">
+                            <option value="p">Normal</option>
+                            <option value="h1">Heading 1</option>
+                            <option value="h2">Heading 2</option>
+                            <option value="h3">Heading 3</option>
+                        </select>
+                        <button class="control-btn" id="listBtn" title="Bullet List">
+                            <i class="fas fa-list-ul"></i>
+                        </button>
+                        <button class="control-btn" id="codeBtn" title="Code Block">
+                            <i class="fas fa-code"></i>
+                        </button>
+                        <button class="control-btn" id="exportPdfBtn" title="Export as PDF">
+                            <i class="fas fa-file-pdf"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="notes-container">
+                    <div id="notesEditor" contenteditable="true" class="notes-editor">
+                        <p>Start taking collaborative notes here...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PDF Reader Tool -->
+            <div id="pdf-reader-panel" class="tool-panel">
+                <div class="tool-header">
+                    <h2>PDF Reader</h2>
+                    <div class="pdf-controls">
+                        <input type="file" id="pdfFileInput" accept=".pdf" style="display: none;">
+                        <button id="loadPdfBtn" class="control-btn">
+                            <i class="fas fa-file-upload"></i>
+                            Load PDF
+                        </button>
+                        <button class="control-btn" id="highlightBtn" data-tool="highlight" title="Highlight">
+                            <i class="fas fa-highlighter"></i>
+                        </button>
+                        <input type="color" id="highlightColor" value="#ffff00" title="Highlight Color">
+                        <button class="control-btn" id="eraseBtn" data-tool="erase" title="Erase">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                        <button class="control-btn" id="prevPageBtn" title="Previous Page">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button class="control-btn" id="nextPageBtn" title="Next Page">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="control-btn" id="zoomOutBtn" title="Zoom Out">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <span id="zoomLevel">100%</span>
+                        <button class="control-btn" id="zoomInBtn" title="Zoom In">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="pdf-container">
+                    <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+                    <canvas id="annotationCanvas" class="annotation-canvas"></canvas>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Chat Panel -->
+        <aside class="chat-panel">
+            <div class="chat-header">
+                <h3>Chat</h3>
+                <button id="chatToggle" class="chat-toggle">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="chat-tabs">
+                <button class="chat-tab active" data-tab="messages">Messages</button>
+                <button class="chat-tab" data-tab="pinned">Pinned</button>
+            </div>
+
+            <div class="chat-content">
+                <div id="messages-tab" class="tab-content active">
+                    <div id="messagesList" class="messages-list">
+                        <div class="welcome-message">
+                            <p>Welcome to the study room! Start collaborating with your group.</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="messageInput" placeholder="Type a message...">
+                        <button id="sendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="pinned-tab" class="tab-content">
+                    <div id="pinnedList" class="pinned-list">
+                        <div class="pinned-placeholder">
+                            <i class="fas fa-thumbtack"></i>
+                            <p>No pinned messages yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="mobile-overlay"></div>
+
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/sync-manager.js"></script>
+    <script src="js/room.js"></script>
+    <script src="js/whiteboard.js"></script>
+    <script src="js/video.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/pdf-reader.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
